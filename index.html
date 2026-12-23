@@ -606,12 +606,12 @@ const PRODUCTS = [
     benefits_ar: [["نضارة وترطيب", "لطافة الخيار وألياف التفاح الأخضر مع لمسة النعناع لدعم نضارة البشرة والراحة اليومية."],
                   ["انتعاش خفيف", "بعد المجهود أو في الأجواء الحارة، ويكمّل روتينك اليومي بسهولة."]],
     photo: "hydra.jpg", ball: "#5B8C51", tone: "#4A7F3F", toneDark: "#3A6532" },
-  { id: "p4", name: "Orange & Lemon Jam", name_ar: "جامي برتقان وليمون", price: 250,
-    desc: "Fresh citrus with a light sweetness.", desc_ar: "حموضة منعشة مع حلاوة خفيفة.",
-    photo: "orange-lemon.jpg", ball: "#F2764C" },
-  { id: "p5", name: "Jami Protein", name_ar: "جامي بروتين", price: 250,
-    desc: "Protein you can chew. Built for the gym.", desc_ar: "قضمة بروتين للجيم، طعمها زي الحلوى.",
-    photo: "protein.jpg", ball: "#1F5C46" }
+  { id: "p6", name: "Berry Shield Bites", name_ar: "Berry Shield Bites", price: 250,
+    lead: "A piece of nature",
+    benefits: [["Powerful antioxidants", "rich in anthocyanins, polyphenols and vitamin C to support microvessels and protect cells."], ["Daily immunity", "it strengthens your daily immunity in easy pieces."]],
+    lead_ar: "قطعة من الطبيعة",
+    benefits_ar: [["مضادات أكسدة فائقة", "غنية بالأنثوسيانين والبوليفينول وفيتامين C لدعم الأوعية الدقيقة وحماية الخلايا."], ["مناعة يومية", "تعزز مناعتك اليومية في قطع سهلة."]],
+    photo: "berry.jpg", ball: "#2E3F7C", tone: "#2E3F7C", toneDark: "#22305C" }
 ];
 
 const CONFIG = {
@@ -760,7 +760,6 @@ const STATIC = {
   const money = n => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(n) + T().cur;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pname = p => lang === "ar" ? (p.name_ar || p.name) : p.name;
-  const pdesc = p => lang === "ar" ? (p.desc_ar || p.desc) : p.desc;
 
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { cart = {}; }
@@ -811,8 +810,7 @@ const STATIC = {
   function cardCopyHTML(p) {
     const ar = lang === "ar";
     const lead = ar ? p.lead_ar : p.lead;
-    const ben = ar ? p.benefits_ar : p.benefits;
-    if (!ben || !ben.length) return '<p class="desc">' + esc(pdesc(p)) + '</p>';
+    const ben = (ar ? p.benefits_ar : p.benefits) || [];
     return '<div class="desc desc-rich">' +
       (lead ? '<p class="lead-line">' + esc(lead) + '</p>' : "") +
       ben.map(b => '<p class="benefit"><strong class="kw">' + esc(b[0]) + '</strong>' +
