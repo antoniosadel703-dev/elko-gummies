@@ -406,7 +406,7 @@ html[lang="ar"] .hero p.lede,html[lang="ar"] .hero .signoff{line-height:1.85}
 [dir="rtl"] .summary{text-align:right}
 [dir="rtl"] .summary div span:last-child{text-align:left}
 [dir="rtl"] .confirm .demo-badge{text-align:right}
-[dir="rtl"] #in-phone{direction:ltr;text-align:right}
+[dir="rtl"] #in-phone,[dir="rtl"] #in-phone2{direction:ltr;text-align:right}
 [dir="rtl"] .hero h1{max-width:30ch}
 @media(max-width:380px){
   .brand img{width:84px}
@@ -505,6 +505,11 @@ html[lang="ar"] .hero p.lede,html[lang="ar"] .hero .signoff{line-height:1.85}
               <label for="in-phone">Phone number <span class="hint">— so we can call you</span></label>
               <input id="in-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01X XXX XXXX" required>
               <span class="err">Please write a phone number we can reach you on.</span>
+            </div>
+            <div class="field" id="f-phone2">
+              <label for="in-phone2">Extra phone number <span class="hint">— optional</span></label>
+              <input id="in-phone2" name="phone2" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="01X XXX XXXX">
+              <span class="err">Digits only, or leave this empty.</span>
             </div>
             <div class="field" id="f-gov">
               <label for="in-gov">Governorate</label>
@@ -657,7 +662,7 @@ const PRODUCTS = [
 
 const CONFIG = {
   whatsappNumber: "201032017883",
-  googleForm: { action: "", fields: { name: "", phone: "", address: "", items: "", notes: "" } }
+  googleForm: { action: "", fields: { name: "", phone: "", phone2: "", address: "", items: "", notes: "" } }
 };
 
 /* ---------------- copy: every user-facing string ---------------- */
@@ -671,14 +676,14 @@ const COPY = {
     cur: " ج.م",
     line: (name, q, sum) => name + " × " + q + " = " + sum,
     waTitle: "أوردر جديد من ELKO", waTotal: "الإجمالي: ",
-    waName: "الاسم: ", waPhone: "الموبايل: ", waGov: "المحافظة: ", waAddress: "العنوان: ", waNotes: "ملاحظات: ",
+    waName: "الاسم: ", waPhone: "الموبايل: ", waPhone2: "رقم إضافي: ", waGov: "المحافظة: ", waAddress: "العنوان: ", waNotes: "ملاحظات: ",
     okTitle: "وصلنا طلبك",
     okDemo: name => "شكراً" + (name ? " يا " + name : "") + ". ده بالظبط اللي عملاؤك هيشوفوه.",
     okDemoBadge: "نسخة تجريبية — الطلب ده ماتبعتش ولا اتحسبت أي فلوس.",
     waSentTitle: "بنبعت على واتساب",
     waSentText: "واتساب هيفتح وطلبك جاهز. دوس إرسال في واتساب عشان تخلص.",
     okLive: (name, phone) => "شكراً" + (name ? " يا " + name : "") + ". طلبك وصلنا وهنكلمك على " + phone + ".",
-    sumTotal: "الإجمالي", sumName: "الاسم", sumPhone: "الموبايل", sumGov: "المحافظة", sumAddress: "العنوان",
+    sumTotal: "الإجمالي", sumName: "الاسم", sumPhone: "الموبايل", sumPhone2: "رقم إضافي", sumGov: "المحافظة", sumAddress: "العنوان",
     titleShop: "ELKO — كله جامي", titleOrder: "طلبك — ELKO"
   },
   en: {
@@ -690,14 +695,14 @@ const COPY = {
     cur: " EGP",
     line: (name, q, sum) => name + " x" + q + " = " + sum,
     waTitle: "New ELKO order", waTotal: "Total: ",
-    waName: "Name: ", waPhone: "Phone: ", waGov: "Governorate: ", waAddress: "Address: ", waNotes: "Notes: ",
+    waName: "Name: ", waPhone: "Phone: ", waPhone2: "Extra phone: ", waGov: "Governorate: ", waAddress: "Address: ", waNotes: "Notes: ",
     okTitle: "Order received",
     okDemo: name => "Thank you" + (name ? ", " + name : "") + ". This is exactly what your customers will see.",
     okDemoBadge: "Demo site — this order was not sent anywhere and nothing was charged.",
     waSentTitle: "Sending on WhatsApp",
     waSentText: "WhatsApp is opening with your order ready. Press send in WhatsApp to finish.",
     okLive: (name, phone) => "Thank you" + (name ? ", " + name : "") + ". We have your order and we will contact you on " + phone + ".",
-    sumTotal: "Total", sumName: "Name", sumPhone: "Phone", sumGov: "Governorate", sumAddress: "Address",
+    sumTotal: "Total", sumName: "Name", sumPhone: "Phone", sumPhone2: "Extra phone", sumGov: "Governorate", sumAddress: "Address",
     titleShop: "ELKO — Everything is chewy", titleOrder: "Your order — ELKO"
   }
 };
@@ -726,6 +731,8 @@ const STATIC = {
     ["#in-name", "اسمك", "placeholder"],
     ["#f-phone label", 'رقم الموبايل <span class="hint">— عشان نكلمك</span>'],
     ["#f-phone .err", "اكتب رقم موبايل نقدر نوصلك عليه."],
+    ["#f-phone2 label", 'رقم إضافي <span class="hint">— اختياري</span>'],
+    ["#f-phone2 .err", "أرقام بس، أو سيبها فاضية."],
     ["#f-gov label", "المحافظة"],
     ["#f-gov .err", "اختار المحافظة."],
     ["#gov-ph", "المحافظة"],
@@ -765,6 +772,8 @@ const STATIC = {
     ["#in-name", "Your name", "placeholder"],
     ["#f-phone label", 'Phone number <span class="hint">— so we can call you</span>'],
     ["#f-phone .err", "Please write a phone number we can reach you on."],
+    ["#f-phone2 label", 'Extra phone number <span class="hint">— optional</span>'],
+    ["#f-phone2 .err", "Digits only, or leave this empty."],
     ["#f-gov label", "Governorate"],
     ["#f-gov .err", "Please choose your governorate."],
     ["#gov-ph", "Governorate"],
@@ -947,6 +956,7 @@ const STATIC = {
     const checks = [
       ["f-name", "in-name", v => v.trim().length >= 2],
       ["f-phone", "in-phone", v => (v.replace(/[^0-9]/g, "").length >= 8)],
+      ["f-phone2", "in-phone2", v => v.trim() === "" || (/^[0-9\s()+\-]+$/.test(v.trim()) && v.replace(/[^0-9]/g, "").length >= 8)],
       ["f-gov", "in-gov", v => v.trim().length > 0],
       ["f-address", "in-address", v => v.trim().length >= 5]
     ];
@@ -983,6 +993,7 @@ const STATIC = {
       '<div><span><strong>' + esc(T().sumTotal) + '</strong></span><span><strong>' + money(snapTotal) + "</strong></span></div>" +
       "<div><span>" + esc(T().sumName) + "</span><span>" + esc(data.name) + "</span></div>" +
       "<div><span>" + esc(T().sumPhone) + "</span><span>" + esc(data.phone) + "</span></div>" +
+      (data.phone2 ? "<div><span>" + esc(T().sumPhone2) + "</span><span>" + esc(data.phone2) + "</span></div>" : "") +
       "<div><span>" + esc(T().sumGov) + "</span><span>" + esc(data.gov) + "</span></div>" +
       "<div><span>" + esc(T().sumAddress) + "</span><span>" + esc(data.address) + "</span></div>";
     $("orderSummaryPanel").hidden = true;
@@ -998,7 +1009,7 @@ const STATIC = {
     f.target = "elko-sink";
     f.style.display = "none";
     const F = CONFIG.googleForm.fields;
-    const rows = [["name", data.name], ["phone", data.phone], ["address", data.gov + " — " + data.address], ["notes", data.notes], ["items", orderPlain()]];
+    const rows = [["name", data.name], ["phone", data.phone], ["phone2", data.phone2], ["address", data.gov + " — " + data.address], ["notes", data.notes], ["items", orderPlain()]];
     rows.forEach(([k, v]) => {
       if (!F[k]) return;
       const i = document.createElement("input");
@@ -1016,6 +1027,7 @@ const STATIC = {
     const data = {
       name: $("in-name").value.trim(),
       phone: $("in-phone").value.trim(),
+      phone2: $("in-phone2").value.trim(),
       gov: $("in-gov").value.trim(),
       address: $("in-address").value.trim(),
       notes: $("in-notes").value.trim()
@@ -1032,6 +1044,7 @@ const STATIC = {
       const text = encodeURIComponent(
         T().waTitle + "\n\n" + orderPlain() +
         "\n\n" + T().waName + data.name + "\n" + T().waPhone + data.phone +
+        (data.phone2 ? "\n" + T().waPhone2 + data.phone2 : "") +
         "\n" + T().waGov + data.gov + "\n" + T().waAddress + data.address +
         (data.notes ? "\n" + T().waNotes + data.notes : "")
       );
