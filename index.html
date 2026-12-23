@@ -146,10 +146,18 @@ a{color:inherit}
   padding:3px 8px;border-radius:999px;border:1px solid rgba(20,33,28,.07);
 }
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card-lead{border-color:rgba(242,118,76,.5);box-shadow:0 2px 4px rgba(8,40,30,.06),0 18px 34px -18px rgba(242,118,76,.55)}
+.card-lead h3{font-size:18px}
+.card-badge{
+  position:absolute;top:10px;inset-inline-start:10px;z-index:2;
+  background:var(--coral);color:#fff;font-size:11px;font-weight:800;
+  padding:4px 11px;border-radius:999px;line-height:1.5;
+  box-shadow:0 6px 14px -8px rgba(242,118,76,.9);
+}
 .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:16.5px;letter-spacing:-.01em;font-weight:700}
 .price{margin:0;font-size:17px;font-weight:800;color:var(--green-900)}
-.desc{margin:0;color:var(--muted);font-size:14px;line-height:1.45;flex:1}
+.desc{margin:0;color:var(--muted);font-size:14px;line-height:1.45;flex:1;white-space:pre-line}
 .add-btn{
   margin-top:12px;width:100%;border-radius:12px;border:1px solid var(--green-900);
   background:var(--green-900);color:var(--ivory);padding:12px;font-weight:700;font-size:15px;
@@ -562,9 +570,16 @@ body.has-cart{padding-bottom:172px}
    ===================================================================== */
 
 const PRODUCTS = [
-  { id: "p1", name: "Beetroot Jam", name_ar: "جامي بنجر", price: 250,
-    desc: "Real beetroot flavour in a sweet chew.", desc_ar: "طعم بنجر طبيعي في قضمة حلوة.",
-    photo: "beetroot2.jpg", ball: "#A61E4D" },
+  { id: "p1", name: "Red Glow Bites", name_ar: "Red Glow Bites", price: 250,
+    desc: "Pieces of nature, and every bite gives you:\n" +
+      "Glowing skin: rich in vitamins for natural radiance.\n" +
+      "Energy and vitality: a daily boost without caffeine.\n" +
+      "Antioxidants: to support immunity and general health.",
+    desc_ar: "قطع من الطبيعة، كل قطمة تعطيك:\n" +
+      "إشراقة للبشرة: غني بالفيتامينات لنضارة طبيعية.\n" +
+      "طاقة وحيوية: دفعة نشاط يومية بدون كافيين.\n" +
+      "مضادات أكسدة: لدعم المناعة والصحة العامة.",
+    photo: "redglow.jpg", ball: "#A61E4D", featured: true },
   { id: "p2", name: "Ginger Jam", name_ar: "جامي زنجبيل", price: 250,
     desc: "A gentle ginger heat that keeps it interesting.", desc_ar: "زنجبيل بحرارة لطيفة تخلي الطعم مش عادي.",
     photo: "ginger2.jpg", ball: "#D9822B" },
@@ -586,7 +601,7 @@ const COPY = {
   ar: {
     photo: "صورة", addToCart: "ضيف للسلة", addAnother: "ضيف كمان", added: "اتضاف ✓",
     each: "للحبة", remove: "شيل", oneLess: "واحد أقل", oneMore: "واحد أكتر", total: "الإجمالي",
-    orderNow: "اطلب", govPh: "المحافظة",
+    orderNow: "اطلب", govPh: "المحافظة", featured: "مميز",
     emptyOrder: "طلبك فاضي.", seeProducts: "شوف المنتجات",
     count: n => n === 1 ? "منتج واحد" : n === 2 ? "منتجين" : n + " منتجات",
     cur: " ج.م",
@@ -605,7 +620,7 @@ const COPY = {
   en: {
     photo: "Photo", addToCart: "Add to cart", addAnother: "Add another", added: "Added ✓",
     each: "each", remove: "Remove", oneLess: "One less", oneMore: "One more", total: "Total",
-    orderNow: "Order", govPh: "Governorate",
+    orderNow: "Order", govPh: "Governorate", featured: "Featured",
     emptyOrder: "Your order is empty.", seeProducts: "See the products",
     count: n => n + (n === 1 ? " item" : " items"),
     cur: " EGP",
@@ -773,8 +788,9 @@ const STATIC = {
   function renderProducts() {
     $("productGrid").innerHTML = PRODUCTS.map(p => {
       const inCart = cart[p.id] || 0;
-      return '<article class="card" data-id="' + p.id + '">' +
+      return '<article class="card' + (p.featured ? " card-lead" : "") + '" data-id="' + p.id + '">' +
         '<div class="thumb">' +
+          (p.featured ? '<span class="card-badge">' + esc(T().featured) + '</span>' : "") +
           (p.photo ? "" : '<span class="ph-label">' + T().photo + '</span>') +
           thumbHTML(p) +
         '</div>' +
