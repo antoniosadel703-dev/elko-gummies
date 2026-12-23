@@ -7,11 +7,34 @@
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(localStorage.getItem("elko_lang_v1")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";}}catch(e){}</script>
+<link rel="preload" href="fonts/plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <title>ELKO — كله جامي</title>
 <meta name="description" content="ELKO براند جامي جديد من مصر. كله جامي.">
 <meta name="theme-color" content="#0C3327">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F2764C'/%3E%3Ccircle cx='23' cy='23' r='6' fill='%23FFFAF4'/%3E%3C/svg%3E">
 <style>
+/* ---- self-hosted webfonts: IBM Plex Sans (Latin) + IBM Plex Sans Arabic ---- */
+@font-face{
+  font-family:"IBM Plex Sans";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url("fonts/plex-sans-latin.woff2") format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/plex-sans-arabic-400.woff2") format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:500;font-display:swap;
+  src:url("fonts/plex-sans-arabic-500.woff2") format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;
+  src:url("fonts/plex-sans-arabic-600.woff2") format("woff2");
+}
+@font-face{
+  font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;
+  src:url("fonts/plex-sans-arabic-700.woff2") format("woff2");
+}
 :root{
   --green-950:#08281E;
   --green-900:#0C3327;
@@ -32,10 +55,11 @@
   --max:1120px;
 }
 *,*::before,*::after{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--ivory);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
   font-size:16px;line-height:1.55;
   -webkit-font-smoothing:antialiased;
   padding-bottom:env(safe-area-inset-bottom);
@@ -119,9 +143,8 @@ a{color:inherit}
 
 /* section head */
 .section{padding:40px 0 8px}
-.section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:20px}
+.section-head{margin-bottom:20px}
 .section-head h2{margin:0;font-size:clamp(21px,4.6vw,27px);letter-spacing:-.02em;font-weight:800}
-.section-head p{margin:0;color:var(--muted);font-size:13.5px}
 
 /* product grid */
 .grid{display:grid;grid-template-columns:1fr;gap:16px;padding-bottom:8px}
@@ -365,7 +388,11 @@ body.has-cart{padding-bottom:172px}
 .lang-switch button[aria-pressed="true"]{background:var(--green-900);color:var(--ivory)}
 
 /* ---- Arabic / RTL ---- */
-[dir="rtl"] body{font-family:"Noto Sans Arabic","Noto Kufi Arabic",Tahoma,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[lang="ar"] body{line-height:1.75}
+html[lang="ar"] .desc,html[lang="ar"] .desc-rich .benefit{line-height:1.75}
+html[lang="ar"] .desc-rich .lead-line{line-height:1.7}
+html[lang="ar"] .hero p.lede,html[lang="ar"] .hero .signoff{line-height:1.85}
 [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] p,[dir="rtl"] span,[dir="rtl"] a,[dir="rtl"] button,[dir="rtl"] label,[dir="rtl"] input,[dir="rtl"] textarea,[dir="rtl"] .demo-strip,[dir="rtl"] .gummy-label,[dir="rtl"] .cartbar .cb-total{letter-spacing:normal}
 [dir="rtl"] .thumb .ph-label{left:auto;right:10px}
 [dir="rtl"] .back-link svg{transform:scaleX(-1)}
@@ -425,7 +452,6 @@ body.has-cart{padding-bottom:172px}
       <div class="wrap">
         <div class="section-head">
           <h2>Products</h2>
-          <p>Experimental flavours — try them and tell us what you think.</p>
         </div>
         <div class="grid" id="productGrid"></div>
         <noscript><p class="empty">This page needs JavaScript to show the products.</p></noscript>
@@ -670,7 +696,6 @@ const STATIC = {
     [".hero .signoff", "«الطبيعة كما خُلقت… في قضمة كما تحب.» 🌿"],
     [".hero .btn-cta", "شوف المنتجات"],
     ["#products .section-head h2", "المنتجات"],
-    ["#products .section-head p", "منتجات تجريبية — جرّبها وقولنا رأيك."],
     ["#products noscript p", "الصفحة محتاجة JavaScript عشان تعرض المنتجات."],
     ["#cartBtn span:not(.badge)", "الطلب"],
     ["#cartBtn", "افتح طلبك", "aria-label"],
@@ -710,7 +735,6 @@ const STATIC = {
     [".hero .signoff", ""],
     [".hero .btn-cta", "See the products"],
     ["#products .section-head h2", "Products"],
-    ["#products .section-head p", "Experimental flavours — try them and tell us what you think."],
     ["#products noscript p", "This page needs JavaScript to show the products."],
     ["#cartBtn span:not(.badge)", "Order"],
     ["#cartBtn", "Open your order", "aria-label"],
