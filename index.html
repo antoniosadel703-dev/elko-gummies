@@ -158,6 +158,12 @@ a{color:inherit}
 .card h3{margin:0;font-size:16.5px;letter-spacing:-.01em;font-weight:700}
 .price{margin:0;font-size:17px;font-weight:800;color:var(--green-900)}
 .desc{margin:0;color:var(--muted);font-size:14px;line-height:1.45;flex:1;white-space:pre-line}
+.desc-rich{display:flex;flex-direction:column;gap:7px;flex:1}
+.desc-rich .lead-line{margin:0;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.5}
+.desc-rich .benefit{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.desc-rich .kw{color:#F2764C;font-weight:800}
+@media(min-width:560px){.desc-rich{min-height:190px}}
+@media(min-width:980px){.desc-rich{min-height:214px}}
 .add-btn{
   margin-top:12px;width:100%;border-radius:12px;border:1px solid var(--green-900);
   background:var(--green-900);color:var(--ivory);padding:12px;font-weight:700;font-size:15px;
@@ -571,21 +577,33 @@ body.has-cart{padding-bottom:172px}
 
 const PRODUCTS = [
   { id: "p1", name: "Red Glow Bites", name_ar: "Red Glow Bites", price: 250,
-    desc: "A piece of nature, rich in antioxidants for brighter, glowing skin and protection from oxidative stress." + "\n" +
-      "Gives you balanced energy and immune support in easy, enjoyable pieces every day.",
-    desc_ar: "قطعة من الطبيعة غني بمضادات الأكسدة لنضارة البشرة وإشراقتها وحمايتها من الإجهاد التأكسدي." + "\n" +
-      "يمنحك طاقة متوازنة ودعماً للمناعة في قطع سهلة وممتعة يومياً",
+    lead: "A piece of nature",
+    benefits: [["Radiance", "rich in antioxidants for brighter, glowing skin and protection from oxidative stress."],
+               ["Energy and immunity", "balanced energy and immune support in easy, enjoyable pieces every day."]],
+    lead_ar: "قطعة من الطبيعة",
+    benefits_ar: [["نضارة وإشراق", "غني بمضادات الأكسدة لنضارة البشرة وإشراقتها وحمايتها من الإجهاد التأكسدي."],
+                  ["طاقة ومناعة", "طاقة متوازنة ودعم للمناعة في قطع سهلة وممتعة يومياً."]],
     photo: "redglow.jpg", ball: "#A61E4D", featured: true },
   { id: "p2", name: "Sunny Immune Bites", name_ar: "Sunny Immune Bites", price: 250,
-    desc: "A piece of nature that gives you a 100% natural daily shield, combining vitamin C and strong antioxidants to support immunity and reduce inflammation.\n" +
-      "A refreshing dose of energy that gives you lasting vitality and supports comfortable digestion.",
-    desc_ar: "قطعة من الطبيعة تعطيك درع حماية يومي طبيعي ١٠٠٪ يجمع فيتامين C ومضادات الأكسدة القوية لدعم المناعة وتقليل الالتهابات.\n" +
-      "جرعة انتعاش وطاقة تمنحك حيوية مستمرة وتدعم راحة الهضم.",
+    lead: "A piece of nature",
+    benefits: [["100% natural daily shield", "vitamin C and strong antioxidants to support immunity and reduce inflammation."],
+               ["Refresh and digestion", "a refreshing dose of energy for lasting vitality and comfortable digestion."]],
+    lead_ar: "قطعة من الطبيعة",
+    benefits_ar: [["درع يومي طبيعي", "فيتامين C ومضادات أكسدة قوية لدعم المناعة وتقليل الالتهابات."],
+                  ["انتعاش وهضم", "جرعة انتعاش وطاقة تمنحك حيوية مستمرة وتدعم راحة الهضم."]],
     photo: "sunny.jpg", ball: "#D9822B" },
-  { id: "p3", name: "Orange & Lemon Jam", name_ar: "جامي برتقان وليمون", price: 250,
+  { id: "p3", name: "Hydra Glow Bites", name_ar: "Hydra Glow Bites", price: 250,
+    lead: "A refreshing piece of nature",
+    benefits: [["Radiance and hydration", "the gentleness of cucumber and green apple fibre with a touch of mint, for skin radiance and everyday comfort."],
+               ["A light refresh", "after effort or in hot weather, and it completes your daily routine with ease."]],
+    lead_ar: "قطعة من الطبيعة منعشة",
+    benefits_ar: [["نضارة وترطيب", "لطافة الخيار وألياف التفاح الأخضر مع لمسة النعناع لدعم نضارة البشرة والراحة اليومية."],
+                  ["انتعاش خفيف", "بعد المجهود أو في الأجواء الحارة، ويكمّل روتينك اليومي بسهولة."]],
+    photo: "hydra.jpg", ball: "#5B8C51" },
+  { id: "p4", name: "Orange & Lemon Jam", name_ar: "جامي برتقان وليمون", price: 250,
     desc: "Fresh citrus with a light sweetness.", desc_ar: "حموضة منعشة مع حلاوة خفيفة.",
     photo: "orange-lemon.jpg", ball: "#F2764C" },
-  { id: "p4", name: "Jami Protein", name_ar: "جامي بروتين", price: 250,
+  { id: "p5", name: "Jami Protein", name_ar: "جامي بروتين", price: 250,
     desc: "Protein you can chew. Built for the gym.", desc_ar: "قضمة بروتين للجيم، طعمها زي الحلوى.",
     photo: "protein.jpg", ball: "#1F5C46" }
 ];
@@ -784,6 +802,18 @@ const STATIC = {
     return '<div class="ball" style="--ball:' + esc(p.ball || "#F2764C") + '"></div>';
   }
 
+  function cardCopyHTML(p) {
+    const ar = lang === "ar";
+    const lead = ar ? p.lead_ar : p.lead;
+    const ben = ar ? p.benefits_ar : p.benefits;
+    if (!ben || !ben.length) return '<p class="desc">' + esc(pdesc(p)) + '</p>';
+    return '<div class="desc desc-rich">' +
+      (lead ? '<p class="lead-line">' + esc(lead) + '</p>' : "") +
+      ben.map(b => '<p class="benefit"><strong class="kw">' + esc(b[0]) + '</strong>' +
+        '<span class="dash"> — </span>' + esc(b[1]) + '</p>').join("") +
+    '</div>';
+  }
+
   function renderProducts() {
     $("productGrid").innerHTML = PRODUCTS.map(p => {
       const inCart = cart[p.id] || 0;
@@ -796,7 +826,7 @@ const STATIC = {
         '<div class="card-body">' +
           '<h3>' + esc(pname(p)) + '</h3>' +
           '<p class="price">' + money(p.price) + '</p>' +
-          '<p class="desc">' + esc(pdesc(p)) + '</p>' +
+          cardCopyHTML(p) +
           '<div class="card-actions">' +
             '<button class="add-btn" data-add="' + p.id + '">' + (inCart ? T().addAnother : T().addToCart) + '</button>' +
             '<button class="order-now" data-order-now="' + p.id + '" aria-label="' + esc(T().orderNow + " — " + pname(p)) + '">' + esc(T().orderNow) + '</button>' +
