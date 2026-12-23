@@ -157,6 +157,16 @@ a{color:inherit}
 }
 .add-btn:hover{background:var(--green-700);border-color:var(--green-700)}
 .add-btn.added{background:#fff;color:var(--green-900);border-color:var(--green-900)}
+.card-actions{display:flex;align-items:stretch;gap:8px;margin-top:12px}
+.card-actions .add-btn{margin-top:0;flex:1 1 auto;min-width:0}
+.order-now{
+  flex:0 0 auto;border-radius:12px;border:1px solid var(--green-900);
+  background:#fff;color:var(--green-900);padding:12px 16px;
+  font-family:inherit;font-weight:700;font-size:15px;line-height:1.2;
+  transition:background .15s ease,color .15s ease;
+}
+.order-now:hover{background:var(--sand)}
+.order-now:active{transform:translateY(1px)}
 
 /* brand banner */
 .banner{margin:44px 0 0;background:var(--green-900)}
@@ -257,8 +267,19 @@ body.has-cart{padding-bottom:172px}
 .qty button:hover{background:var(--sand)}
 .qty span{min-width:26px;text-align:center;font-size:14px;font-weight:700}
 .line .lsum{grid-area:sum;justify-self:end;align-self:start;font-weight:800;font-size:14.5px;text-align:right}
-.remove{grid-area:remove;justify-self:end;border:0;background:transparent;color:var(--muted);font-size:12px;text-decoration:underline;padding:4px 0}
-.remove:hover{color:var(--coral-700)}
+.remove{
+  grid-area:remove;justify-self:end;align-self:center;position:relative;
+  width:30px;height:30px;border-radius:50%;border:1px solid var(--coral);
+  background:var(--coral);color:#fff;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:inherit;font-size:11px;font-weight:700;line-height:1;
+  box-shadow:0 4px 10px -6px rgba(242,118,76,.85);
+  transition:background .15s ease,border-color .15s ease;
+}
+.remove::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.remove:hover{background:var(--coral-700);border-color:var(--coral-700);color:#fff}
+.remove:focus-visible{outline:2px solid var(--green-900);outline-offset:3px}
+.remove-x{font-size:17px;font-weight:600;line-height:1}
 .totals{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-weight:800}
 .totals .t-lab{font-size:14px;color:var(--muted);font-weight:600}
 .totals .t-val{font-size:20px;letter-spacing:-.01em}
@@ -267,13 +288,20 @@ body.has-cart{padding-bottom:172px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
 .field .hint{font-weight:400;color:var(--muted);font-size:12.5px}
-.field input,.field textarea{
+.field input,.field textarea,.field select{
   width:100%;border:1px solid var(--line);border-radius:12px;background:var(--ivory);
   padding:13px 14px;font:inherit;font-size:16px;color:var(--ink);
 }
 .field textarea{min-height:92px;resize:vertical}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--green-700);background:#fff;box-shadow:0 0 0 3px rgba(18,74,56,.10)}
-.field.invalid input,.field.invalid textarea{border-color:var(--coral-700);background:#FFF7F3}
+.field select{
+  appearance:none;-webkit-appearance:none;-moz-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7A72' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-size:16px 16px;background-position:right 14px center;
+  padding-right:42px;
+}
+[dir="rtl"] .field select{background-position:left 14px center;padding-right:14px;padding-left:42px}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--green-700);background-color:#fff;box-shadow:0 0 0 3px rgba(18,74,56,.10)}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--coral-700);background-color:#FFF7F3}
 .err{display:none;color:var(--coral-700);font-size:12.5px;margin-top:5px;font-weight:600}
 .field.invalid .err{display:block}
 .form-note{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.45}
@@ -426,9 +454,43 @@ body.has-cart{padding-bottom:172px}
               <input id="in-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01X XXX XXXX" required>
               <span class="err">Please write a phone number we can reach you on.</span>
             </div>
+            <div class="field" id="f-gov">
+              <label for="in-gov">Governorate</label>
+              <select id="in-gov" name="governorate" autocomplete="address-level1" required>
+                <option id="gov-ph" value="">المحافظة</option>
+                <option value="القاهرة">القاهرة</option>
+                <option value="الجيزة">الجيزة</option>
+                <option value="الإسكندرية">الإسكندرية</option>
+                <option value="الدقهلية">الدقهلية</option>
+                <option value="البحر الأحمر">البحر الأحمر</option>
+                <option value="البحيرة">البحيرة</option>
+                <option value="الفيوم">الفيوم</option>
+                <option value="الغربية">الغربية</option>
+                <option value="الإسماعيلية">الإسماعيلية</option>
+                <option value="المنوفية">المنوفية</option>
+                <option value="المنيا">المنيا</option>
+                <option value="القليوبية">القليوبية</option>
+                <option value="الوادي الجديد">الوادي الجديد</option>
+                <option value="السويس">السويس</option>
+                <option value="أسوان">أسوان</option>
+                <option value="أسيوط">أسيوط</option>
+                <option value="بني سويف">بني سويف</option>
+                <option value="بورسعيد">بورسعيد</option>
+                <option value="دمياط">دمياط</option>
+                <option value="الشرقية">الشرقية</option>
+                <option value="جنوب سيناء">جنوب سيناء</option>
+                <option value="كفر الشيخ">كفر الشيخ</option>
+                <option value="مطروح">مطروح</option>
+                <option value="الأقصر">الأقصر</option>
+                <option value="قنا">قنا</option>
+                <option value="شمال سيناء">شمال سيناء</option>
+                <option value="سوهاج">سوهاج</option>
+              </select>
+              <span class="err">Please choose your governorate.</span>
+            </div>
             <div class="field" id="f-address">
-              <label for="in-address">Address <span class="hint">— street, building, floor, city</span></label>
-              <textarea id="in-address" name="address" autocomplete="street-address" placeholder="Street, building, floor, area, city" required></textarea>
+              <label for="in-address">Address <span class="hint">— area, street, building number</span></label>
+              <input id="in-address" name="address" type="text" autocomplete="street-address" placeholder="المنطقة والشارع ورقم العمارة" required>
               <span class="err">Please write your address.</span>
             </div>
             <div class="field" id="f-notes">
@@ -524,37 +586,39 @@ const COPY = {
   ar: {
     photo: "صورة", addToCart: "ضيف للسلة", addAnother: "ضيف كمان", added: "اتضاف ✓",
     each: "للحبة", remove: "شيل", oneLess: "واحد أقل", oneMore: "واحد أكتر", total: "الإجمالي",
+    orderNow: "اطلب", govPh: "المحافظة",
     emptyOrder: "طلبك فاضي.", seeProducts: "شوف المنتجات",
     count: n => n === 1 ? "منتج واحد" : n === 2 ? "منتجين" : n + " منتجات",
     cur: " ج.م",
     line: (name, q, sum) => name + " × " + q + " = " + sum,
     waTitle: "أوردر جديد من ELKO", waTotal: "الإجمالي: ",
-    waName: "الاسم: ", waPhone: "الموبايل: ", waAddress: "العنوان: ", waNotes: "ملاحظات: ",
+    waName: "الاسم: ", waPhone: "الموبايل: ", waGov: "المحافظة: ", waAddress: "العنوان: ", waNotes: "ملاحظات: ",
     okTitle: "وصلنا طلبك",
     okDemo: name => "شكراً" + (name ? " يا " + name : "") + ". ده بالظبط اللي عملاؤك هيشوفوه.",
     okDemoBadge: "نسخة تجريبية — الطلب ده ماتبعتش ولا اتحسبت أي فلوس.",
     waSentTitle: "بنبعت على واتساب",
     waSentText: "واتساب هيفتح وطلبك جاهز. دوس إرسال في واتساب عشان تخلص.",
     okLive: (name, phone) => "شكراً" + (name ? " يا " + name : "") + ". طلبك وصلنا وهنكلمك على " + phone + ".",
-    sumTotal: "الإجمالي", sumName: "الاسم", sumPhone: "الموبايل", sumAddress: "العنوان",
+    sumTotal: "الإجمالي", sumName: "الاسم", sumPhone: "الموبايل", sumGov: "المحافظة", sumAddress: "العنوان",
     titleShop: "ELKO — كله جامي", titleOrder: "طلبك — ELKO"
   },
   en: {
     photo: "Photo", addToCart: "Add to cart", addAnother: "Add another", added: "Added ✓",
     each: "each", remove: "Remove", oneLess: "One less", oneMore: "One more", total: "Total",
+    orderNow: "Order", govPh: "Governorate",
     emptyOrder: "Your order is empty.", seeProducts: "See the products",
     count: n => n + (n === 1 ? " item" : " items"),
     cur: " EGP",
     line: (name, q, sum) => name + " x" + q + " = " + sum,
     waTitle: "New ELKO order", waTotal: "Total: ",
-    waName: "Name: ", waPhone: "Phone: ", waAddress: "Address: ", waNotes: "Notes: ",
+    waName: "Name: ", waPhone: "Phone: ", waGov: "Governorate: ", waAddress: "Address: ", waNotes: "Notes: ",
     okTitle: "Order received",
     okDemo: name => "Thank you" + (name ? ", " + name : "") + ". This is exactly what your customers will see.",
     okDemoBadge: "Demo site — this order was not sent anywhere and nothing was charged.",
     waSentTitle: "Sending on WhatsApp",
     waSentText: "WhatsApp is opening with your order ready. Press send in WhatsApp to finish.",
     okLive: (name, phone) => "Thank you" + (name ? ", " + name : "") + ". We have your order and we will contact you on " + phone + ".",
-    sumTotal: "Total", sumName: "Name", sumPhone: "Phone", sumAddress: "Address",
+    sumTotal: "Total", sumName: "Name", sumPhone: "Phone", sumGov: "Governorate", sumAddress: "Address",
     titleShop: "ELKO — Everything is chewy", titleOrder: "Your order — ELKO"
   }
 };
@@ -584,9 +648,12 @@ const STATIC = {
     ["#in-name", "اسمك", "placeholder"],
     ["#f-phone label", 'رقم الموبايل <span class="hint">— عشان نكلمك</span>'],
     ["#f-phone .err", "اكتب رقم موبايل نقدر نوصلك عليه."],
-    ["#f-address label", 'العنوان <span class="hint">— الشارع، العمارة، الدور، المدينة</span>'],
+    ["#f-gov label", "المحافظة"],
+    ["#f-gov .err", "اختار المحافظة."],
+    ["#gov-ph", "المحافظة"],
+    ["#f-address label", 'العنوان <span class="hint">— المنطقة، الشارع، رقم العمارة</span>'],
     ["#f-address .err", "اكتب عنوانك."],
-    ["#in-address", "الشارع، رقم العمارة، الدور، المنطقة، المدينة", "placeholder"],
+    ["#in-address", "المنطقة والشارع ورقم العمارة", "placeholder"],
     ["#f-notes label", 'ملاحظات <span class="hint">— اختياري</span>'],
     ["#in-notes", "أي حاجة محتاجين نعرفها عن طلبك", "placeholder"],
     ["#submitBtn", "اطلب دلوقتي"],
@@ -621,9 +688,12 @@ const STATIC = {
     ["#in-name", "Your name", "placeholder"],
     ["#f-phone label", 'Phone number <span class="hint">— so we can call you</span>'],
     ["#f-phone .err", "Please write a phone number we can reach you on."],
-    ["#f-address label", 'Address <span class="hint">— street, building, floor, city</span>'],
+    ["#f-gov label", "Governorate"],
+    ["#f-gov .err", "Please choose your governorate."],
+    ["#gov-ph", "Governorate"],
+    ["#f-address label", 'Address <span class="hint">— area, street, building number</span>'],
     ["#f-address .err", "Please write your address."],
-    ["#in-address", "Street, building, floor, area, city", "placeholder"],
+    ["#in-address", "Area, street and building number", "placeholder"],
     ["#f-notes label", 'Notes <span class="hint">— optional</span>'],
     ["#in-notes", "Anything we should know about your order", "placeholder"],
     ["#submitBtn", "Place order"],
@@ -712,7 +782,10 @@ const STATIC = {
           '<h3>' + esc(pname(p)) + '</h3>' +
           '<p class="price">' + money(p.price) + '</p>' +
           '<p class="desc">' + esc(pdesc(p)) + '</p>' +
-          '<button class="add-btn" data-add="' + p.id + '">' + (inCart ? T().addAnother : T().addToCart) + '</button>' +
+          '<div class="card-actions">' +
+            '<button class="add-btn" data-add="' + p.id + '">' + (inCart ? T().addAnother : T().addToCart) + '</button>' +
+            '<button class="order-now" data-order-now="' + p.id + '" aria-label="' + esc(T().orderNow + " — " + pname(p)) + '">' + esc(T().orderNow) + '</button>' +
+          '</div>' +
         '</div>' +
       '</article>';
     }).join("");
@@ -767,7 +840,7 @@ const STATIC = {
           '<span>' + q + '</span>' +
           '<button data-inc="' + p.id + '" aria-label="' + esc(T().oneMore) + '">+</button>' +
         '</div>' +
-        '<button class="remove" data-remove="' + p.id + '">' + esc(T().remove) + '</button>' +
+        '<button class="remove' + (lang === "ar" ? "" : " remove-x") + '" data-remove="' + p.id + '" aria-label="' + esc(T().remove) + '" title="' + esc(T().remove) + '">' + (lang === "ar" ? esc(T().remove) : "&times;") + '</button>' +
       '</div>'
     ).join("");
     $("orderTotal").textContent = money(total());
@@ -782,7 +855,8 @@ const STATIC = {
     const checks = [
       ["f-name", "in-name", v => v.trim().length >= 2],
       ["f-phone", "in-phone", v => (v.replace(/[^0-9]/g, "").length >= 8)],
-      ["f-address", "in-address", v => v.trim().length >= 6]
+      ["f-gov", "in-gov", v => v.trim().length > 0],
+      ["f-address", "in-address", v => v.trim().length >= 5]
     ];
     let firstBad = null;
     checks.forEach(([wrap, input, ok]) => {
@@ -817,6 +891,7 @@ const STATIC = {
       '<div><span><strong>' + esc(T().sumTotal) + '</strong></span><span><strong>' + money(snapTotal) + "</strong></span></div>" +
       "<div><span>" + esc(T().sumName) + "</span><span>" + esc(data.name) + "</span></div>" +
       "<div><span>" + esc(T().sumPhone) + "</span><span>" + esc(data.phone) + "</span></div>" +
+      "<div><span>" + esc(T().sumGov) + "</span><span>" + esc(data.gov) + "</span></div>" +
       "<div><span>" + esc(T().sumAddress) + "</span><span>" + esc(data.address) + "</span></div>";
     $("orderSummaryPanel").hidden = true;
     $("formPanel").hidden = true;
@@ -831,7 +906,7 @@ const STATIC = {
     f.target = "elko-sink";
     f.style.display = "none";
     const F = CONFIG.googleForm.fields;
-    const rows = [["name", data.name], ["phone", data.phone], ["address", data.address], ["notes", data.notes], ["items", orderPlain()]];
+    const rows = [["name", data.name], ["phone", data.phone], ["address", data.gov + " — " + data.address], ["notes", data.notes], ["items", orderPlain()]];
     rows.forEach(([k, v]) => {
       if (!F[k]) return;
       const i = document.createElement("input");
@@ -849,6 +924,7 @@ const STATIC = {
     const data = {
       name: $("in-name").value.trim(),
       phone: $("in-phone").value.trim(),
+      gov: $("in-gov").value.trim(),
       address: $("in-address").value.trim(),
       notes: $("in-notes").value.trim()
     };
@@ -863,7 +939,8 @@ const STATIC = {
     } else if (CONFIG.whatsappNumber) {
       const text = encodeURIComponent(
         T().waTitle + "\n\n" + orderPlain() +
-        "\n\n" + T().waName + data.name + "\n" + T().waPhone + data.phone + "\n" + T().waAddress + data.address +
+        "\n\n" + T().waName + data.name + "\n" + T().waPhone + data.phone +
+        "\n" + T().waGov + data.gov + "\n" + T().waAddress + data.address +
         (data.notes ? "\n" + T().waNotes + data.notes : "")
       );
       const waUrl = "https://wa.me/" + CONFIG.whatsappNumber.replace(/[^0-9]/g, "") + "?text=" + text;
@@ -896,9 +973,10 @@ const STATIC = {
   document.addEventListener("click", function (e) {
     const lb = e.target.closest(".lang-switch button");
     if (lb) { applyLang(lb.dataset.lang); return; }
-    const t = e.target.closest("[data-add],[data-inc],[data-dec],[data-remove],#cartBtn,#cartBarCheckout");
+    const t = e.target.closest("[data-add],[data-order-now],[data-inc],[data-dec],[data-remove],#cartBtn,#cartBarCheckout");
     if (!t) return;
     if (t.dataset.add) { add(t.dataset.add); return; }
+    if (t.dataset.orderNow) { add(t.dataset.orderNow); location.hash = "order"; return; }
     if (t.dataset.inc) { cart[t.dataset.inc]++; save(); renderOrder(); updateCartUI(); return; }
     if (t.dataset.dec) {
       const id = t.dataset.dec;
