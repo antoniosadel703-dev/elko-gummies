@@ -185,6 +185,7 @@ a{color:inherit}
 .desc-rich .lead-line{margin:0;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.5}
 .desc-rich .benefit{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
 .desc-rich .kw{color:#F2764C;font-weight:800}
+.desc-rich .allergen{margin:0;padding-top:2px;font-size:11.5px;line-height:1.5;font-weight:500;color:#8B8B85}
 @media(min-width:560px){.desc-rich{min-height:190px}}
 @media(min-width:980px){.desc-rich{min-height:214px}}
 .add-btn{
@@ -392,6 +393,7 @@ body.has-cart{padding-bottom:172px}
 html[lang="ar"] body{line-height:1.75}
 html[lang="ar"] .desc,html[lang="ar"] .desc-rich .benefit{line-height:1.75}
 html[lang="ar"] .desc-rich .lead-line{line-height:1.7}
+html[lang="ar"] .desc-rich .allergen{line-height:1.6}
 html[lang="ar"] .hero p.lede,html[lang="ar"] .hero .signoff{line-height:1.85}
 [dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] p,[dir="rtl"] span,[dir="rtl"] a,[dir="rtl"] button,[dir="rtl"] label,[dir="rtl"] input,[dir="rtl"] textarea,[dir="rtl"] .demo-strip,[dir="rtl"] .gummy-label,[dir="rtl"] .cartbar .cb-total{letter-spacing:normal}
 [dir="rtl"] .thumb .ph-label{left:auto;right:10px}
@@ -637,7 +639,16 @@ const PRODUCTS = [
     benefits: [["Powerful antioxidants", "rich in anthocyanins, polyphenols and vitamin C to support microvessels and protect cells."], ["Daily immunity", "it strengthens your daily immunity in easy pieces."]],
     lead_ar: "قطعة من الطبيعة",
     benefits_ar: [["مضادات أكسدة فائقة", "غنية بالأنثوسيانين والبوليفينول وفيتامين C لدعم الأوعية الدقيقة وحماية الخلايا."], ["مناعة يومية", "تعزز مناعتك اليومية في قطع سهلة."]],
-    photo: "berry.jpg", ball: "#2E3F7C", tone: "#2E3F7C", toneDark: "#22305C" }
+    photo: "berry.jpg", ball: "#2E3F7C", tone: "#2E3F7C", toneDark: "#22305C" },
+  { id: "p7", name: "Power Nut Chews", name_ar: "Power Nut Chews", price: 250,
+    lead: "A piece of nature for lasting mental and physical energy",
+    benefits: [["Focus and memory", "omega-3 from walnut and vitamin E from almond."],
+               ["Eyes, heart and energy", "pistachio antioxidants, and coconut fat for instant energy."]],
+    lead_ar: "قطعة من الطبيعة لطاقة ذهنية وبدنية مستدامة",
+    benefits_ar: [["تركيز وذاكرة", "أوميجا-٣ من عين الجمل وفيتامين E من اللوز."],
+                  ["عين وقلب وطاقة", "مضادات أكسدة الفستق، ودهون جوز الهند لطاقة فورية."]],
+    allergen: "Contains nuts", allergen_ar: "يحتوي على مكسرات",
+    photo: "powernut.jpg", ball: "#B07A3C", tone: "#7B4B22", toneDark: "#5F3A18" }
 ];
 
 const CONFIG = {
@@ -835,10 +846,12 @@ const STATIC = {
     const ar = lang === "ar";
     const lead = ar ? p.lead_ar : p.lead;
     const ben = (ar ? p.benefits_ar : p.benefits) || [];
+    const allergen = ar ? p.allergen_ar : p.allergen;
     return '<div class="desc desc-rich">' +
       (lead ? '<p class="lead-line">' + esc(lead) + '</p>' : "") +
       ben.map(b => '<p class="benefit"><strong class="kw">' + esc(b[0]) + '</strong>' +
         '<span class="dash"> — </span>' + esc(b[1]) + '</p>').join("") +
+      (allergen ? '<p class="allergen">' + esc(allergen) + '</p>' : "") +
     '</div>';
   }
 
