@@ -508,7 +508,7 @@ html[lang="ar"] .hero p.lede,html[lang="ar"] .hero .signoff{line-height:1.85}
             </div>
             <div class="field" id="f-phone2">
               <label for="in-phone2">Extra phone number <span class="hint">— optional</span></label>
-              <input id="in-phone2" name="phone2" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="010 1234 5678">
+              <input id="in-phone2" name="phone2" type="tel" inputmode="tel" autocomplete="off" placeholder="010 1234 5678">
               <span class="err">Digits only, or leave this empty.</span>
             </div>
             <div class="field" id="f-gov">
@@ -807,6 +807,7 @@ const STATIC = {
   const T = () => COPY[lang];
   const money = n => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(n) + T().cur;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const normPhone = v => String(v == null ? "" : v).trim().replace(/[\s\-()]/g, "");
   const pname = p => lang === "ar" ? (p.name_ar || p.name) : p.name;
 
   let cart = {};
@@ -1024,10 +1025,12 @@ const STATIC = {
   $("orderForm").addEventListener("submit", function (e) {
     e.preventDefault();
     if (!validate()) return;
+    const mainPhone = normPhone($("in-phone").value);
+    const typedExtra = normPhone($("in-phone2").value);
     const data = {
       name: $("in-name").value.trim(),
-      phone: $("in-phone").value.trim(),
-      phone2: $("in-phone2").value.trim(),
+      phone: mainPhone,
+      phone2: typedExtra && typedExtra !== mainPhone ? typedExtra : "",
       gov: $("in-gov").value.trim(),
       address: $("in-address").value.trim(),
       notes: $("in-notes").value.trim()
